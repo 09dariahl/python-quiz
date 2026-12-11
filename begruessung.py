@@ -33,3 +33,20 @@ def kategorie_auswahl():
         print("Sie haben Kategorie - Mathematik ausgewählt.")
     else:
         print("Ungültige Auswahl (1-4)")
+        return None
+
+    return kategorie
+
+
+# 03 - quiz spielen
+
+
+def quiz_spielen(fragen):
+    punkte = 0
+    for frage in fragen:
+        print(frage["question"])
+
+    print("1.", frage["answers"][0])
+    print("2.", frage["answers"][1])
+    print("3.", frage["answers"][2])
+    print("4.", frage["answers"][3])
