@@ -1,3 +1,5 @@
+from fragen import fragen
+
 #  01 - willkommen und name eingabe
 
 
@@ -8,7 +10,7 @@ def begruessung():
 
 
 def name_eingabe():
-    name = input("Wie heisst du?")
+    name = input("Wie heisst du? ")
     print(f"Hallo {name}, willkommen zu unserem Quiz.")
     return name
 
@@ -41,8 +43,9 @@ def kategorie_auswahl():
 # 03 - quiz spielen
 
 
-def quiz_spielen(fragen):
+def quiz_spielen(fragen, kategorie):
     punkte = 0
+
     for frage in fragen:
         print(frage["question"])
 
@@ -50,3 +53,20 @@ def quiz_spielen(fragen):
     print("2.", frage["answers"][1])
     print("3.", frage["answers"][2])
     print("4.", frage["answers"][3])
+
+    antwort = input("Deine Antwort (1-4): ")
+    if frage["answers"][int(antwort) - 1] == frage["correct"]:
+        print("Richtig!")
+    else:
+        print("Leider falsch")
+
+    print("Du hast", punkte, "Punkte erreicht")
+
+
+begruessung()
+
+name = name_eingabe()
+
+kategorie = kategorie_auswahl()
+
+quiz_spielen(fragen, kategorie)
