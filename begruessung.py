@@ -25,14 +25,15 @@ def kategorie_auswahl():
     print("4. Mathematik")
 
     kategorie = input("Wählen Sie eine Kategorie aus (1-4): ")
+
     if kategorie == "1":
-        print("Sie haben Kategorie - Allgemeinwissen ausgewählt.")
+        return "Allgemeinwissen"
     elif kategorie == "2":
-        print("Sie haben Kategorie - Sport ausgewählt.")
+        return "Sport"
     elif kategorie == "3":
-        print("Sie haben Kategorie - Geografie ausgewählt.")
+        return "Geografie"
     elif kategorie == "4":
-        print("Sie haben Kategorie - Mathematik ausgewählt.")
+        return "Mathematik"
     else:
         print("Ungültige Auswahl (1-4)")
         return None
@@ -47,20 +48,23 @@ def quiz_spielen(fragen, kategorie):
     punkte = 0
 
     for frage in fragen:
-        print(frage["question"])
+        if frage["category"] == kategorie:
+            print(frage["question"])
 
-    print("1.", frage["answers"][0])
-    print("2.", frage["answers"][1])
-    print("3.", frage["answers"][2])
-    print("4.", frage["answers"][3])
+            print("1.", frage["answers"][0])
+            print("2.", frage["answers"][1])
+            print("3.", frage["answers"][2])
+            print("4.", frage["answers"][3])
 
-    antwort = input("Deine Antwort (1-4): ")
-    if frage["answers"][int(antwort) - 1] == frage["correct"]:
-        print("Richtig!")
-    else:
-        print("Leider falsch")
+            antwort = input("Deine Antwort (1-4): ")
 
-    print("Du hast", punkte, "Punkte erreicht")
+            if frage["answers"][int(antwort) - 1] == frage["correct"]:
+                print("Richtig!")
+                punkte = punkte + 1
+            else:
+                print("Leider falsch!")
+
+    print("Du hast", punkte, "Punkte erreicht.")
 
 
 begruessung()
