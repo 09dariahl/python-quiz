@@ -67,10 +67,43 @@ def quiz_spielen(fragen, kategorie):
     print("Du hast", punkte, "Punkte erreicht.")
 
 
+# 04 - erweiterung (wenn das Quiz fertig ist)
+
 begruessung()
 
 name = name_eingabe()
 
-kategorie = kategorie_auswahl()
+# kategorie
 
-quiz_spielen(fragen, kategorie)
+while True:
+    kategorie = kategorie_auswahl()
+    if kategorie is not None:
+        break
+
+# wiederholung
+
+while True:
+    quiz_spielen(fragen, kategorie)
+
+    print("Was möchtest du machen?")
+    print("1. Noch einmal spielen")
+    print("2. Andere Kategorie auswählen")
+    print("3. Quiz beenden")
+
+    auswahl = input("Deine Auswahl (1-3): ")
+
+    if auswahl == "1":
+        print("Wir starten eine neue Runde!")
+
+    elif auswahl == "2":
+        while True:
+            neue_kategorie = kategorie_auswahl()
+            if neue_kategorie is not None:
+                kategorie = neue_kategorie
+                break
+
+    elif auswahl == "3":
+        print(f"Auf Wiedersehen, {name}! Danke fürs Spielen :) ")
+        break
+    else:
+        print("Ungültige Auswahl. Bitte wähle 1, 2 oder 3.")
