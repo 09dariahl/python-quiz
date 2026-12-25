@@ -67,6 +67,9 @@ def quiz_spielen(fragen, kategorie):
     print("Du hast", punkte, "Punkte erreicht.")
 
 
+# 04 - Erweiterung
+
+
 # 04 - erweiterung (wenn das Quiz fertig ist)
 
 begruessung()
@@ -107,6 +110,3 @@ while True:
         break
     else:
         print("Ungültige Auswahl. Bitte wähle 1, 2 oder 3.")
-
- # verbesserungen
- 
